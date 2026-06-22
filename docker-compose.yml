@@ -17,6 +17,7 @@ services:
 
     volumes:
       - ./config:/config:ro
+      - ./certificates:/certificates:ro
 
     environment:
       - VIRTUAL_HOST_MULTIPORTS=${APP_VIRTUAL_HOST_MULTIPORTS}
