@@ -1,0 +1,30 @@
+:properties:
+:id: ecf66dbd-92ba-42af-bda8-8b2db7d1d5e2
+:end:
+#+title: Rathole/Configuration
+#+author:  Dimitris Bozelos
+#+date: <2026-06-22 Mon>
+
+* How to configure the rathole server
+:properties:
+:id: ffadf91d-8afa-4815-8663-3fc51504015a
+:end:
+
+Simply place your configuration in a file named =server.toml= in this folder. For
+example:
+
+#+begin_src toml
+  # Example taken from the official TLS example. Adjust to your needs.
+  [server]
+  bind_addr = "0.0.0.0:2333"
+  default_token = "123"
+
+  [server.transport]
+  type = "tls"
+  [server.transport.tls]
+  pkcs12 = "examples/tls/identity.pfx"
+  pkcs12_password = "1234"
+
+  [server.services.foo1]
+  bind_addr = "0.0.0.0:5202"
+#+end_src

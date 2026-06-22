@@ -1,0 +1,30 @@
+version: '2.4'
+
+services:
+
+  nginx:
+    # Build.
+    image: docker.io/krystalcode/f_rathole_server:tls
+
+    # Run.
+    container_name: rathole
+
+    restart: unless-stopped
+
+    # Configure.
+    networks:
+      - proxy-tier
+
+    volumes:
+      - ./config:/config:ro
+
+    environment:
+      - VIRTUAL_HOST_MULTIPORTS=${APP_VIRTUAL_HOST_MULTIPORTS}
+      - VIRTUAL_NETWORK=nginx-proxy
+      - LETSENCRYPT_HOST=${APP_LETSENCRYPT_HOST}
+      - LETSENCRYPT_EMAIL=${APP_LETSENCRYPT_EMAIL}
+
+networks:
+  proxy-tier:
+    external:
+      name: nginx-proxy
