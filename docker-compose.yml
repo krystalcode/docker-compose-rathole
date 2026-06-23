@@ -2,7 +2,7 @@ version: '2.4'
 
 services:
 
-  nginx:
+  rathole:
     # Build.
     image: docker.io/krystalcode/f_rathole_server:tls
 
