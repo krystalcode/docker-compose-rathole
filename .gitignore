@@ -1,3 +1,4 @@
 # Ignore environment-specific files.
 .env
-/config/server.toml
+/config
+/certificates
